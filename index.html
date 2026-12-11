@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Working in a Bank: Vocabulary Practice</title>
+<meta name="claude:search" content="Interactive English vocabulary practice for pre-intermediate learners on the topic of working in a bank. Five short exercises (Vietnamese to English, fill in the blanks, phrase matching, listening to choose definitions and banking terms) plus a word list with audio. Looks like a clean quiz app with cards and buttons. Also called a vocabulary game or ESL quiz.">
+<style>
+:root{--bg:#f5f7fb;--fg:#17202e;--card:#fff;--line:#cfd7e3;--accent:#1f4e8c;--accent-fg:#fff;--ok:#1b7f4b;--okbg:#dff4e8;--bad:#b3261e;--badbg:#fbe3e1;--mute:#5b6677;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10151d;--fg:#e8edf5;--card:#192231;--line:#33405a;--accent:#6aa6f0;--accent-fg:#0b1220;--ok:#5fd394;--okbg:#14382a;--bad:#ff8b82;--badbg:#44201d;--mute:#9aa7bb}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10151d;--fg:#e8edf5;--card:#192231;--line:#33405a;--accent:#6aa6f0;--accent-fg:#0b1220;--ok:#5fd394;--okbg:#14382a;--bad:#ff8b82;--badbg:#44201d;--mute:#9aa7bb}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:24px;margin:4px 0 2px}
+.sub{color:var(--mute);margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+nav button{flex:1 1 105px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 6px;cursor:pointer;font:inherit;font-size:14px}
+nav button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+nav button small{display:block;opacity:.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:19px;margin:0 0 4px}
+.hint{color:var(--mute);margin:0 0 14px;font-size:14px}
+.big{font-size:64px;text-align:center;line-height:1.2;margin:6px 0 12px}
+.q{font-size:18px;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt,.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit}
+.btn{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);text-align:center;margin-top:12px}
+.btn.alt{background:var(--card);color:var(--fg);border-color:var(--line)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok,.ok{background:var(--okbg);border-color:var(--ok);color:var(--fg)}
+.opt.bad,.bad{background:var(--badbg);border-color:var(--bad);color:var(--fg)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.sp{font-size:26px;border:1px solid var(--line);background:var(--card);border-radius:50%;width:48px;height:48px;cursor:pointer;color:var(--fg)}
+select,input[type=text]{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);max-width:100%}
+.s{margin:0 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cols .opt{font-size:14px}
+.opt.sel{outline:2px solid var(--accent)}
+.opt.gone{opacity:.45;background:var(--okbg);border-color:var(--ok)}
+.prog{color:var(--mute);font-size:14px;margin-bottom:8px}
+.done{font-size:20px;font-weight:600;text-align:center;margin:10px 0}
+.fb{min-height:24px;margin-top:8px;font-size:15px}
+.note{color:var(--mute);font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Working in a Bank</h1>
+<p class="sub">Vocabulary practice · pre-intermediate · 5 exercises + word list with audio</p>
+<nav id="nav"></nav>
+<div class="card" id="box"></div>
+<p class="note" id="note">Start with the Word list to read and hear the words, then try exercises 1–5. Audio uses your browser’s voice, so it may sound different on each device.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const utt=t=>{const u=new SpeechSynthesisUtterance(/^[A-Z]{2,4}$/.test(t)?t.split("").join(" "):t);u.lang="en-US";u.rate=.85;return u};
+const say=t=>{try{speechSynthesis.cancel();speechSynthesis.speak(utt(t))}catch(e){}};
+const sc={};
+const box=$("#box");
+/* Generic multiple choice: items [question html, answer, speak text] */
+function mcq(items,intro){
+  let i=0,s=0;
+  const go=()=>{
+    if(i>=items.length){sc[cur]=s+"/"+items.length;nav();box.innerHTML=head()+`<p class="done">Finished! Score: ${s}/${items.length}</p><button class="btn" id="re">Try again</button>`;$("#re").onclick=()=>open(cur);return}
+    const [q,a,t]=items[i];
+    const o=sh([a,...sh(items.filter((x,k)=>k!=i).map(x=>x[1])).slice(0,3)]);
+    box.innerHTML=head()+`<div class="prog">Question ${i+1} of ${items.length}</div>`+(t?`<div class="row"><button class="sp" id="sp" aria-label="Play">🔊</button></div>`:"")+`<p class="q">${q}</p><div class="opts">${o.map(x=>`<button class="opt">${x}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+    if(t){$("#sp").onclick=()=>say(t);}
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const right=b.textContent==a;if(right)s++;
+      box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent==a)x.classList.add("ok")});
+      if(!right)b.classList.add("bad");
+      $("#fb").innerHTML=(right?"✅ Correct!":"❌ The answer is: <b>"+a+"</b>")+`<br><button class="btn" id="nx">${i+1<items.length?"Next":"See score"}</button>`;
+      $("#nx").onclick=()=>{i++;go()};
+    });
+  };
+  go();
+}
+const LIST=[["A. Jobs and the bank",[["manage","quản lý"],["banker","nhân viên ngân hàng"],["responsibility","trách nhiệm"],["subsidiary","công ty con"],["headquartered","có trụ sở chính tại"],["client","khách hàng"],["objective","mục tiêu"],["need","nhu cầu"],["cash management","quản lý dòng tiền"],["treasury services","dịch vụ ngân quỹ"],["lending","hoạt động cho vay"],["debt","khoản nợ"],["debt capital markets","thị trường vốn nợ"],["investment grade","xếp hạng đầu tư (tín nhiệm cao)"],["product","sản phẩm"],["platform","nền tảng"],["asset management","quản lý tài sản"],["commercial bank","ngân hàng thương mại"],["CIB","khối ngân hàng doanh nghiệp và đầu tư"],["CCB","khối ngân hàng bán lẻ và cộng đồng"]]],["B. Working together",[["leverage","tận dụng"],["deliver","cung cấp, đáp ứng"],["expertise","chuyên môn"],["coordinate","phối hợp"],["partner","hợp tác"],["update","thông tin cập nhật"],["internal","nội bộ"],["connectivity","sự kết nối"],["solution","giải pháp"],["trend","xu hướng"],["focus","tập trung"]]],["C. Useful phrases",[["pick up the phone","nhấc máy gọi điện"],["keep someone up to date","cập nhật thông tin cho ai"],["look forward to","mong chờ"],["get to know","làm quen, hiểu rõ hơn"],["take it to the next level","nâng lên một tầm cao mới"],["a ton of","rất nhiều"]]],["D. Work-life balance and ideas",[["balance","sự cân bằng"],["valuable","có giá trị"],["think tank","viện nghiên cứu chính sách"],["fellow","nghiên cứu viên"],["perspective","góc nhìn"],["evolution","sự phát triển"],["intricate","tinh xảo, phức tạp"],["humorous","hài hước"],["self-portrait","chân dung tự họa"],["artwork","tác phẩm nghệ thuật"]]],["E. Team and community",[["opportunity","cơ hội"],["instill","gieo vào, khơi dậy"],["camaraderie","tình đồng đội"],["teamwork","làm việc nhóm"],["connection","sự gắn kết"],["relationship","mối quan hệ"],["community","cộng đồng"],["develop","phát triển"]]]];
+const EX=[
+ {t:"Vietnamese",d:"Vietnamese to English",h:"Read the Vietnamese meaning. Choose the correct English word.",f(){mcq([
+  ["banker","nhân viên ngân hàng"],["client","khách hàng"],["debt","khoản nợ"],["lending","hoạt động cho vay"],["product","sản phẩm"],["platform","nền tảng"],["objective","mục tiêu"],["need","nhu cầu"]
+ ].map(x=>[x[1],x[0]]))}},
+ {t:"Gaps",d:"Fill in the blanks",h:"Choose the correct word for each sentence.",f(){
+  const W=["leverage","deliver","expertise","coordinate","partner","internal","focus","update"];
+  const S=["We ___ our experts to help clients.","Good banks ___ fast and friendly service.","She has a lot of ___ in lending.","I ___ with other teams every week.","We want to ___ with more companies.","We have an ___ meeting every Monday.","We ___ on large clients.","He gave us an ___ on the project."];
+  const A=["leverage","deliver","expertise","coordinate","partner","internal","focus","update"];
+  const opts=sh(W).map(w=>`<option>${w}</option>`).join("");
+  box.innerHTML=head()+S.map((s,i)=>`<p class="s">${i+1}. ${s.replace("___",`<select data-i="${i}"><option value="">choose…</option>${opts}</select>`)}</p>`).join("")+`<button class="btn" id="ck">Check answers</button><div class="fb" id="fb"></div>`;
+  box.querySelectorAll("select").forEach(e=>e.onchange=()=>{const v=e.value,r=v==A[e.dataset.i];e.classList.remove("ok","bad");if(v)e.classList.add(r?"ok":"bad");let m=e.nextElementSibling;if(!m||!m.classList.contains("kk")){m=document.createElement("span");m.className="kk";e.after(m)}m.innerHTML=!v?"":r?" ✅":" ❌ <b>"+A[e.dataset.i]+"</b>"});
+  $("#ck").onclick=()=>{let n=0;box.querySelectorAll("select").forEach(e=>{const r=e.value==A[e.dataset.i];if(r)n++;e.classList.remove("ok","bad");e.classList.add(r?"ok":"bad")});
+   sc.Gaps=n+"/8";nav();$("#fb").innerHTML=`<b>Score: ${n}/8</b>`+(n<8?" Red answers are wrong. Change them and check again.":" Great work! 🎉")};
+ }},
+ {t:"Phrases",d:"Match the phrases",h:"Tap a phrase, then tap its meaning.",f(){
+  const P=[["pick up the phone","to call someone"],["keep someone up to date","to give someone the newest information"],["look forward to","to feel happy about something in the future"],["get to know","to learn more about a person"],["take it to the next level","to make something much better"],["a ton of","a lot of"]];
+  let pick=null,n=0,err=0;
+  const L=sh(P.map(x=>x[0])),R=sh(P.map(x=>x[1]));
+  box.innerHTML=head()+`<div class="cols"><div>${L.map(x=>`<button class="opt l">${x}</button>`).join("")}</div><div>${R.map(x=>`<button class="opt r">${x}</button>`).join("")}</div></div><button class="btn alt" id="sa">Show answers</button><div class="fb" id="fb"></div>`;
+  $("#sa").onclick=()=>{$("#fb").innerHTML="<b>Answers</b><br>"+P.map(p=>p[0]+" = "+p[1]).join("<br>")};
+  box.querySelectorAll(".l,.r").forEach(b=>{b.style.marginBottom="8px";b.style.width="100%";b.onclick=()=>{
+   if(b.classList.contains("gone"))return;
+   if(b.classList.contains("l")){box.querySelectorAll(".l").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");pick=b;return}
+   if(!pick)return;
+   const ok=P.some(p=>p[0]==pick.textContent&&p[1]==b.textContent);
+   if(ok){pick.classList.add("gone");b.classList.add("gone");pick.classList.remove("sel");pick=null;n++;
+    if(n==6){sc.Phrases=(6-Math.min(err,6))+"/6";nav();$("#fb").innerHTML=`<b>All matched! Mistakes: ${err}</b> 🎉<br><button class="btn" id="re">Try again</button>`;$("#re").onclick=()=>open("Phrases")}}
+   else{err++;b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),500)}
+  }});
+ }},
+ {t:"Definitions",d:"Listen and choose the definition",h:"Press 🔊 to hear the word. Choose the correct definition.",f(){mcq([
+  ["opportunity","a chance to do something good"],["camaraderie","friendship and trust between people who work together"],["relationship","the way people feel and act toward each other"],["perspective","a way of thinking about something"],["intricate","having many small details"],["evolution","slow change and development"],["instill","to slowly put a feeling or idea into people"],["valuable","very useful or important"]
+ ].map(x=>["Which definition matches the word you hear?",x[1],x[0]]))}},
+ {t:"Bank terms",d:"Banking terms",h:"Read the meaning. Choose the correct term.",f(){mcq([
+  ["Corporate and Investment Bank: serves big companies and governments","CIB"],["the part of a bank for individuals and small businesses","CCB"],["the market where companies borrow money by selling bonds","debt capital markets"],["a high credit rating: low risk for investors","investment grade"],["looking after investments for clients","asset management"],["a bank that serves businesses","commercial bank"],["controlling the money that comes in and goes out of a company","cash management"],["bank services that help companies manage their money","treasury services"]
+ ].map(x=>[x[0],x[1]]))}},
+ {t:"Word list",d:"Word list with audio",h:"Listen to the words for reference. Tap 🔊 to hear one word, or play a whole group.",f(){
+  box.innerHTML=head()+LIST.map((g,gi)=>`<h3 style="margin:14px 0 6px;font-size:16px">${g[0]} <button class="btn alt pa" data-g="${gi}" style="margin:0 0 0 6px;padding:3px 10px;font-size:13px">▶ Play group</button></h3>`+g[1].map(w=>`<div class="row" style="margin:0 0 6px"><button class="sp" data-w="${w[0]}" aria-label="Play ${w[0]}" style="width:36px;height:36px;font-size:16px">🔊</button><span><b>${w[0]}</b> <span style="color:var(--mute)">${w[1]}</span></span></div>`).join("")).join("");
+  box.querySelectorAll(".sp").forEach(b=>b.onclick=()=>say(b.dataset.w));
+  box.querySelectorAll(".pa").forEach(b=>b.onclick=()=>{try{speechSynthesis.cancel();LIST[b.dataset.g][1].forEach(w=>speechSynthesis.speak(utt(w[0])))}catch(e){}});
+ }}
+];
+EX.unshift(EX.pop());
+let cur="Word list";
+const head=()=>{const e=EX.find(x=>x.t==cur);return `<h2>${e.d}</h2><p class="hint">${e.h}</p>`};
+function nav(){$("#nav").innerHTML=EX.map((e,i)=>`<button class="${e.t==cur?"on":""}" data-t="${e.t}">${i?i+". ":"🔊 "}${e.t}<small>${sc[e.t]?"✓ "+sc[e.t]:"&nbsp;"}</small></button>`).join("");
+ $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>open(b.dataset.t))}
+function open(t){cur=t;nav();EX.find(x=>x.t==t).f()}
+if(!("speechSynthesis" in window))$("#note").textContent="Audio is not supported in this browser, so the 🔊 buttons will be silent.";
+open("Word list");
+</script>
+</body>
+</html>
